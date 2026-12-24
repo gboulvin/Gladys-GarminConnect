@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [2.1.1] - 2026-12-24
+
 ### Security
 
 - Runtime dependency `ws` updated to 8.23.4 (GHSA-37g9-w4hg-h9qr: memory exhaustion through unbounded automatic pong replies).
@@ -56,7 +58,8 @@ the notes of the version's GitHub Release.
   out.
 - English, French, German and Spanish texts and documentation.
 
-[Unreleased]: https://github.com/gboulvin/Gladys-GarminConnect/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/gboulvin/Gladys-GarminConnect/compare/v2.1.1...HEAD
+[2.1.1]: https://github.com/gboulvin/Gladys-GarminConnect/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/gboulvin/Gladys-GarminConnect/compare/v2.0.1...v2.1.0
 [2.0.1]: https://github.com/gboulvin/Gladys-GarminConnect/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/gboulvin/Gladys-GarminConnect/compare/v1.0.0...v2.0.0
