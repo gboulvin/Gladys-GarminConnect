@@ -13,6 +13,7 @@
 import { createLogger } from '@gladysassistant/integration-sdk';
 import { hasCredentials, normalizeConfig } from './config.js';
 import { msg } from './i18n.js';
+import { dateTimeFormat } from './metrics.js';
 import { GarminMfaRequiredError } from './garmin/errors.js';
 import { GarminService, GarminSignInNeededError, STATUS } from './garmin/service.js';
 import { buildDiscoveredDevices, buildStates, deviceExternalIdOf } from './devices/index.js';
@@ -45,7 +46,7 @@ export function statusMessage(service) {
 
 /** `YYYY-MM-DD HH:mm` in the account time zone (language neutral). */
 export function formatTimestamp(timestamp, timeZone) {
-  return new Intl.DateTimeFormat('sv-SE', {
+  return dateTimeFormat('sv-SE', {
     timeZone,
     dateStyle: 'short',
     timeStyle: 'short',

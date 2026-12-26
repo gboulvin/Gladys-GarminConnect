@@ -14,6 +14,7 @@ import { createLogger, WIDGET_COLORS } from '@gladysassistant/integration-sdk';
 import { msg, perLanguage } from './i18n.js';
 import { accountFeatureId } from './devices/index.js';
 import { STATUS } from './garmin/service.js';
+import { dateTimeFormat } from './metrics.js';
 
 const logger = createLogger({ name: 'widgets' });
 
@@ -54,7 +55,7 @@ function notConnected() {
 
 function formatDateTime(timestamp, timeZone) {
   return perLanguage((language) =>
-    new Intl.DateTimeFormat(language, {
+    dateTimeFormat(language, {
       timeZone,
       day: '2-digit',
       month: '2-digit',

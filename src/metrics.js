@@ -22,10 +22,26 @@ function round(value, decimals) {
   return Math.round(value * factor) / factor;
 }
 
+// Each Intl.DateTimeFormat holds native memory the GC does not see: build one
+// per locale and options, then reuse it. An invalid time zone still throws,
+// and is not cached.
+const formatters = new Map();
+
+/** Shared `Intl.DateTimeFormat` for `locale` and `options`, built once. */
+export function dateTimeFormat(locale, options) {
+  const key = `${locale}|${JSON.stringify(options)}`;
+  let formatter = formatters.get(key);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat(locale, options);
+    formatters.set(key, formatter);
+  }
+  return formatter;
+}
+
 /** Calendar date (YYYY-MM-DD) of an instant in a time zone, UTC as fallback. */
 export function localDate(timeZone, date = new Date()) {
   try {
-    return new Intl.DateTimeFormat('en-CA', {
+    return dateTimeFormat('en-CA', {
       timeZone,
       year: 'numeric',
       month: '2-digit',
